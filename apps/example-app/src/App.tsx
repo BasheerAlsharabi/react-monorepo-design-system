@@ -1,7 +1,11 @@
+import type { ThemePreference } from "@rds/theme";
+import { useTheme } from "@rds/theme/react";
 import { cn, isDefined } from "@rds/utils";
 import { useState } from "react";
 
 const rawPackages: Array<string | null | undefined> = [
+  "@rds/tokens",
+  "@rds/theme",
   "@rds/utils",
   null,
   "@rds/tsconfig (internal)",
@@ -9,18 +13,38 @@ const rawPackages: Array<string | null | undefined> = [
 ];
 
 const linkedPackages = rawPackages.filter(isDefined);
+const themeOptions: ThemePreference[] = ["light", "dark", "system"];
 
 export function App() {
   const [highlighted, setHighlighted] = useState(true);
+  const { preference, resolvedTheme, setPreference } = useTheme();
 
   return (
     <main className="app-shell">
-      <header>
-        <h1>React Monorepo Design System</h1>
-        <p>
-          Consumer app verifying workspace linking, public package <code>exports</code>, and
-          TypeScript declarations.
-        </p>
+      <header className="app-header">
+        <div>
+          <h1>React Monorepo Design System</h1>
+          <p className="app-header__subtitle">
+            Consumer app verifying workspace linking, public package <code>exports</code>, design
+            tokens, and runtime theming.
+          </p>
+        </div>
+
+        <div className="theme-controls" role="group" aria-label="Theme preference">
+          {themeOptions.map((option) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={preference === option}
+              className={cn("control-button", {
+                "control-button--active": preference === option,
+              })}
+              onClick={() => setPreference(option)}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
       </header>
 
       <section
@@ -29,7 +53,10 @@ export function App() {
         })}
         aria-labelledby="workspace-status-heading"
       >
-        <h2 id="workspace-status-heading">Phase 1 — Monorepo Foundation</h2>
+        <h2 id="workspace-status-heading">Phase 4 — Theme System</h2>
+        <p className="muted">
+          Active theme: <code>{resolvedTheme}</code> (preference: <code>{preference}</code>)
+        </p>
         <p>Active workspace packages resolved via public API:</p>
         <ul className="package-list">
           {linkedPackages.map((pkg) => (
@@ -44,7 +71,11 @@ export function App() {
           <code>{cn("status-card", { "status-card--highlighted": highlighted })}</code>
         </p>
 
-        <button type="button" onClick={() => setHighlighted((prev) => !prev)}>
+        <button
+          type="button"
+          className="control-button"
+          onClick={() => setHighlighted((prev) => !prev)}
+        >
           Toggle highlight ({highlighted ? "on" : "off"})
         </button>
       </section>

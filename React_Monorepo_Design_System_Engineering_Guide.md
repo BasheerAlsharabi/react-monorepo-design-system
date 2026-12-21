@@ -917,8 +917,8 @@ Use apps/ for applications and packages/ for libraries.
 | 0. Repository & Environment | قيد الإكمال (بانتظار ربط GitHub remote) | Node `v22.19.0`, pnpm `11.15.1`, Git `2.51.0`, `git init` على `main`, `.gitignore`, `.npmrc`, `README.md`, ADRs | — |
 | 1. Monorepo Foundation | مكتملة | `pnpm-workspace.yaml`, `turbo.json`, `@rds/tsconfig`, `@rds/utils`, `@rds/example-app`; نجاح `pnpm install`, `pnpm build`, `pnpm typecheck` وفحص `dist` | `85dc6cc` |
 | 2. Quality Tooling | مكتملة | ESLint 9, Prettier, Vitest (`@rds/utils`: 8 tests, `@rds/example-app`: 2 tests), RTL, `.github/workflows/ci.yml` — نجاح `format:check`, `lint`, `typecheck`, `test`, `build` | `a7fe6ea` |
-| 3. Design Tokens | مكتملة | `@rds/tokens` (Primitive + Semantic + CSS variables + JSON + types + generator + 4 tests) و`ADR-0004` — نجاح `format:check`, `lint`, `typecheck`, `test`, `build` وفحص `dist` | `feat/design-tokens` |
-| 4. Theme System | لم تبدأ | Light/Dark/Custom | — |
+| 3. Design Tokens | مكتملة | `@rds/tokens` (Primitive + Semantic + CSS variables + JSON + types + generator + 4 tests) و`ADR-0004` — نجاح `format:check`, `lint`, `typecheck`, `test`, `build` وفحص `dist` | `0822680` |
+| 4. Theme System | مكتملة | `@rds/theme` (Light/Dark/Custom, `themes.css`, runtime helpers, optional `@rds/theme/react`, 7 tests) واستهلاك حي في `@rds/example-app` — نجاح كل الفحوصات (22 اختباراً) | `feat/theme-system` |
 | 5. UI Core | لم تبدأ | Core components | — |
 | 6. Advanced Components | لم تبدأ | Interactive components | — |
 | 7. Docs & Playground | لم تبدأ | Docs and playground | — |

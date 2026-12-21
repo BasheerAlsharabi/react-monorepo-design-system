@@ -38,6 +38,12 @@ importers:
 
   apps/example-app:
     dependencies:
+      '@rds/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
+      '@rds/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
       '@rds/utils':
         specifier: workspace:*
         version: link:../../packages/utils
@@ -78,6 +84,28 @@ importers:
       vite:
         specifier: ^6.2.0
         version: 6.4.6
+      vitest:
+        specifier: ^3.0.9
+        version: 3.2.7(jsdom@26.1.0(supports-color@7.2.0))(supports-color@7.2.0)
+
+  packages/theme:
+    dependencies:
+      '@rds/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+    devDependencies:
+      '@rds/tsconfig':
+        specifier: workspace:*
+        version: link:../../tooling/typescript
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.3.4
+      react:
+        specifier: ^19.0.0
+        version: 19.3.1
+      typescript:
+        specifier: ^5.8.0
+        version: 5.9.3
       vitest:
         specifier: ^3.0.9
         version: 3.2.7(jsdom@26.1.0(supports-color@7.2.0))(supports-color@7.2.0)

@@ -1,3 +1,6 @@
+import { ThemeProvider } from "@rds/theme/react";
+import "@rds/theme/themes.css";
+import "@rds/tokens/tokens.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
@@ -11,6 +14,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
   </StrictMode>,
 );
