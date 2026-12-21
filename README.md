@@ -32,7 +32,7 @@ Rules:
 | 0. Repository & Environment | In progress (awaiting GitHub remote) | Git, `.gitignore`, `.npmrc`, `README.md`, ADRs |
 | 1. Monorepo Foundation | Implemented | `pnpm-workspace.yaml`, `turbo.json`, `@rds/tsconfig`, `@rds/utils`, `@rds/example-app` |
 | 2. Quality Tooling | Implemented | ESLint 9, Prettier, Vitest, React Testing Library, `.github/workflows/ci.yml` |
-| 3. Design Tokens | Planned | `packages/tokens` |
+| 3. Design Tokens | Implemented | `packages/tokens` (`@rds/tokens`: TS, `tokens.css`, `tokens.json`, `ADR-0004`) |
 | 4. Theme System | Planned | `packages/theme` |
 | 5. UI Core | Planned | `packages/ui` |
 | 6. Advanced Components | Planned | Dialog, Select, Popover, Tabs, Accordion |
@@ -62,6 +62,7 @@ pnpm --filter @rds/example-app dev
 ## Workspace Structure (Implemented)
 
 - `tooling/typescript` (`@rds/tsconfig`): Shared TypeScript base, library, and React app configurations.
+- `packages/tokens` (`@rds/tokens`): Framework-agnostic design tokens, CSS custom properties, and JSON output.
 - `packages/utils` (`@rds/utils`): Framework-agnostic utility library built to ESM + `.d.ts` in `dist/`.
 - `apps/example-app` (`@rds/example-app`): React + Vite consumer app verifying public package `exports`.
 - `docs/adr/`: Architecture Decision Records.

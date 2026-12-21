@@ -916,8 +916,8 @@ Use apps/ for applications and packages/ for libraries.
 |---|---|---|---|
 | 0. Repository & Environment | قيد الإكمال (بانتظار ربط GitHub remote) | Node `v22.19.0`, pnpm `11.15.1`, Git `2.51.0`, `git init` على `main`, `.gitignore`, `.npmrc`, `README.md`, ADRs | — |
 | 1. Monorepo Foundation | مكتملة | `pnpm-workspace.yaml`, `turbo.json`, `@rds/tsconfig`, `@rds/utils`, `@rds/example-app`; نجاح `pnpm install`, `pnpm build`, `pnpm typecheck` وفحص `dist` | `85dc6cc` |
-| 2. Quality Tooling | مكتملة | ESLint 9, Prettier, Vitest (`@rds/utils`: 8 tests, `@rds/example-app`: 2 tests), RTL, `.github/workflows/ci.yml` — نجاح `format:check`, `lint`, `typecheck`, `test`, `build` | `chore/quality-tooling` |
-| 3. Design Tokens | لم تبدأ | Tokens package | — |
+| 2. Quality Tooling | مكتملة | ESLint 9, Prettier, Vitest (`@rds/utils`: 8 tests, `@rds/example-app`: 2 tests), RTL, `.github/workflows/ci.yml` — نجاح `format:check`, `lint`, `typecheck`, `test`, `build` | `a7fe6ea` |
+| 3. Design Tokens | مكتملة | `@rds/tokens` (Primitive + Semantic + CSS variables + JSON + types + generator + 4 tests) و`ADR-0004` — نجاح `format:check`, `lint`, `typecheck`, `test`, `build` وفحص `dist` | `feat/design-tokens` |
 | 4. Theme System | لم تبدأ | Light/Dark/Custom | — |
 | 5. UI Core | لم تبدأ | Core components | — |
 | 6. Advanced Components | لم تبدأ | Interactive components | — |
@@ -933,7 +933,7 @@ Use apps/ for applications and packages/ for libraries.
 | ADR-0001 | فصل apps عن packages | مقبول (`docs/adr/ADR-0001-separate-apps-and-packages.md`) |
 | ADR-0002 | اعتماد pnpm Workspaces | مقبول (`docs/adr/ADR-0002-pnpm-workspaces.md`) |
 | ADR-0003 | اعتماد Turborepo | مقبول (`docs/adr/ADR-0003-turborepo.md`) |
-| ADR-0004 | فصل Tokens عن Theme | مقترح للمراجعة |
+| ADR-0004 | فصل Tokens عن Theme | مقبول (`docs/adr/ADR-0004-separate-tokens-from-theme.md`) |
 
 ## المخاطر
 
