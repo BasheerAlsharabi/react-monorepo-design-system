@@ -1,5 +1,5 @@
 import { ThemeProvider } from "@rds/theme/react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { App } from "./App";
@@ -22,18 +22,19 @@ describe("App", () => {
     renderApp();
 
     expect(screen.getByRole("heading", { name: "React Monorepo Design System" })).toBeVisible();
-    expect(screen.getByText("@rds/tokens")).toBeVisible();
-    expect(screen.getByText("@rds/theme")).toBeVisible();
-    expect(screen.getByText("@rds/ui")).toBeVisible();
-    expect(screen.getByText("@rds/utils")).toBeVisible();
-    expect(screen.getByText("@rds/tsconfig (internal)")).toBeVisible();
+    const list = within(screen.getByRole("list"));
+    expect(list.getByText("@rds/tokens")).toBeVisible();
+    expect(list.getByText("@rds/theme")).toBeVisible();
+    expect(list.getByText("@rds/ui")).toBeVisible();
+    expect(list.getByText("@rds/utils")).toBeVisible();
+    expect(list.getByText("@rds/tsconfig (internal)")).toBeVisible();
   });
 
   it("toggles highlight state on Card via Button from @rds/ui", async () => {
     const user = userEvent.setup();
     renderApp();
 
-    const section = screen.getByRole("region", { name: "Phase 5 — UI Core" });
+    const section = screen.getByRole("region", { name: "Phase 6 — Advanced Components" });
     const button = screen.getByRole("button", { name: "Toggle highlight (on)" });
 
     expect(section).toHaveClass("rds-card", "rds-card--highlighted");
@@ -60,6 +61,19 @@ describe("App", () => {
     await user.click(clearButton);
     expect(input).toHaveValue("");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("navigates Tabs and opens Dialog", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    await user.click(screen.getByRole("tab", { name: "Interactive" }));
+    await user.click(screen.getByRole("button", { name: "Open dialog" }));
+
+    expect(screen.getByRole("dialog", { name: "Reset preferences?" })).toBeVisible();
+
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("switches data-theme at runtime without reload", async () => {

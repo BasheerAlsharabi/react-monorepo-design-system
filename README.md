@@ -37,7 +37,7 @@ Rules:
 | 3. Design Tokens | Implemented | `packages/tokens` (`@rds/tokens`: TS, `tokens.css`, `tokens.json`, `ADR-0004`) |
 | 4. Theme System | Implemented | `packages/theme` (`@rds/theme`, `@rds/theme/react`, `@rds/theme/themes.css`) wired into `apps/example-app` |
 | 5. UI Core | Implemented | `packages/ui` (`Button`, `Text`, `Input`, `Card`, `styles.css`) consumed by `apps/example-app` |
-| 6. Advanced Components | Planned | Dialog, Select, Popover, Tabs, Accordion |
+| 6. Advanced Components | Implemented | `Dialog`, `Tabs`, `Accordion`, `Select`, `Popover` in `packages/ui` with keyboard & focus management |
 | 7. Docs & Playground | Planned | `apps/docs`, `apps/playground` |
 | 8. Build & Distribution | Planned | Full `dist` audit & consumer verification |
 | 9. Versioning & Publishing | Planned | Changesets & SemVer release workflow |
@@ -66,7 +66,7 @@ pnpm --filter @rds/example-app dev
 - `tooling/typescript` (`@rds/tsconfig`): Shared TypeScript base, library, and React app configurations.
 - `packages/tokens` (`@rds/tokens`): Framework-agnostic design tokens, CSS custom properties, and JSON output.
 - `packages/theme` (`@rds/theme`): Theme contract, Light/Dark/Custom themes, `themes.css`, and optional React `ThemeProvider`/`useTheme`.
-- `packages/ui` (`@rds/ui`): Accessible core React components (`Button`, `Text`, `Input`, `Card`) and `@rds/ui/styles.css`.
+- `packages/ui` (`@rds/ui`): Accessible React components (`Button`, `Text`, `Input`, `Card`, `Select`, `Dialog`, `Tabs`, `Accordion`, `Popover`) and `@rds/ui/styles.css`.
 - `packages/utils` (`@rds/utils`): Framework-agnostic utility library built to ESM + `.d.ts` in `dist/`.
 - `apps/example-app` (`@rds/example-app`): React + Vite consumer app verifying public package `exports`.
 - `docs/adr/`: Architecture Decision Records.

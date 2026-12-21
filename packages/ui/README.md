@@ -1,11 +1,13 @@
 # `@rds/ui`
 
-Accessible core React components built on top of `@rds/utils` and styled strictly with `@rds/tokens` / `@rds/theme` CSS Custom Properties.
+Accessible core and interactive React components built on top of `@rds/utils` and styled strictly with `@rds/tokens` / `@rds/theme` CSS Custom Properties.
 
 ## Exports
 
-- `@rds/ui` — Components (`Button`, `Text`, `Input`, `Card`, `CardHeader`, `CardBody`, `CardFooter`) and TypeScript prop types.
-- `@rds/ui/styles.css` — Component styles consuming `--rds-*` semantic CSS variables (including `:focus-visible` and `prefers-reduced-motion`).
+- `@rds/ui`
+  - **Core:** `Button`, `Text`, `Input`, `Card` (`CardHeader`, `CardBody`, `CardFooter`)
+  - **Forms & Interaction:** `Select`, `Dialog` (`DialogFooter`), `Tabs` (`TabList`, `Tab`, `TabPanel`), `Accordion` (`AccordionItem`, `AccordionTrigger`, `AccordionContent`), `Popover` (`PopoverTrigger`, `PopoverContent`)
+- `@rds/ui/styles.css` — Component styles consuming `--rds-*` semantic CSS variables (with `:focus-visible` and `prefers-reduced-motion`).
 
 ## Usage
 
@@ -16,22 +18,6 @@ import "@rds/tokens/tokens.css";
 import "@rds/theme/themes.css";
 import "@rds/ui/styles.css";
 import { Button, Card, CardBody, CardHeader, Input, Text } from "@rds/ui";
-
-export function Example() {
-  return (
-    <Card>
-      <CardHeader>
-        <Text as="h2" size="xl" weight="semibold">
-          Welcome
-        </Text>
-      </CardHeader>
-      <CardBody>
-        <Input label="Email" placeholder="you@example.com" />
-        <Button variant="primary">Continue</Button>
-      </CardBody>
-    </Card>
-  );
-}
 ```
 
 ## Scripts

@@ -919,8 +919,8 @@ Use apps/ for applications and packages/ for libraries.
 | 2. Quality Tooling | مكتملة | ESLint 9, Prettier, Vitest (`@rds/utils`: 8 tests, `@rds/example-app`: 2 tests), RTL, `.github/workflows/ci.yml` — نجاح `format:check`, `lint`, `typecheck`, `test`, `build` | `a7fe6ea` |
 | 3. Design Tokens | مكتملة | `@rds/tokens` (Primitive + Semantic + CSS variables + JSON + types + generator + 4 tests) و`ADR-0004` — نجاح `format:check`, `lint`, `typecheck`, `test`, `build` وفحص `dist` | `0822680` |
 | 4. Theme System | مكتملة | `@rds/theme` (Light/Dark/Custom, `themes.css` مع `:root[data-theme]`, runtime helpers, optional `@rds/theme/react`, 7 tests) واستهلاك حي في `@rds/example-app` | `be10e1d` |
-| 5. UI Core | مكتملة | `@rds/ui` (`Button`, `Text`, `Input`, `Card`, `styles.css`, Accessibility semantics, 12 tests) واستهلاك في `@rds/example-app` — نجاح كل الفحوصات (35 اختباراً) | `feat/ui-core` |
-| 6. Advanced Components | لم تبدأ | Interactive components | — |
+| 5. UI Core | مكتملة | `@rds/ui` (`Button`, `Text`, `Input`, `Card`, `styles.css`, Accessibility semantics, 12 tests) واستهلاك في `@rds/example-app` — نجاح كل الفحوصات (35 اختباراً) | `74424a5` |
+| 6. Advanced Components | مكتملة | `@rds/ui` (`Dialog`, `Tabs`, `Accordion`, `Select`, `Popover`, keyboard/focus management) واستعراض في `@rds/example-app` — نجاح كل الفحوصات (46 اختباراً) | `feat/advanced-components` |
 | 7. Docs & Playground | لم تبدأ | Docs and playground | — |
 | 8. Build & Distribution | لم تبدأ | dist وconsumer test | — |
 | 9. Versioning & Publishing | لم تبدأ | Changesets/release | — |
