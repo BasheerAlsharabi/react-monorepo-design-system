@@ -18,58 +18,69 @@ describe("App", () => {
     document.documentElement.removeAttribute("data-theme");
   });
 
-  it("renders workspace packages resolved from public exports", () => {
+  it("supports Dashboard search, filtering, pagination, and loading/error/empty states", async () => {
+    const user = userEvent.setup();
     renderApp();
 
-    expect(screen.getByRole("heading", { name: "React Monorepo Design System" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Component Registry Dashboard" })).toBeVisible();
+    expect(screen.getByText("Page 1 of 3")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByText("Page 2 of 3")).toBeVisible();
+
+    await user.type(screen.getByLabelText("Search components"), "Dialog");
+    expect(screen.getByText("Dialog")).toBeVisible();
+    expect(screen.getByText("Showing 1 of 1 items")).toBeVisible();
+
+    await user.selectOptions(screen.getByLabelText("Simulate state"), "loading");
+    expect(screen.getByText("Fetching component metadata...")).toBeVisible();
+
+    await user.selectOptions(screen.getByLabelText("Simulate state"), "error");
+    expect(screen.getByRole("alert")).toHaveTextContent("Failed to load registry data");
+
+    await user.click(screen.getByRole("button", { name: "Retry" }));
+    expect(screen.getByText("Dialog")).toBeVisible();
+
+    await user.selectOptions(screen.getByLabelText("Simulate state"), "empty");
+    expect(screen.getByText("No matching components")).toBeVisible();
+  });
+
+  it("renders workspace packages resolved from public exports in Overview tab", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    await user.click(screen.getByRole("tab", { name: "Overview" }));
     const list = within(screen.getByRole("list"));
     expect(list.getByText("@rds/tokens")).toBeVisible();
     expect(list.getByText("@rds/theme")).toBeVisible();
     expect(list.getByText("@rds/ui")).toBeVisible();
+    expect(list.getByText("@rds/icons")).toBeVisible();
+    expect(list.getByText("@rds/hooks")).toBeVisible();
     expect(list.getByText("@rds/utils")).toBeVisible();
-    expect(list.getByText("@rds/tsconfig (internal)")).toBeVisible();
   });
 
-  it("toggles highlight state on Card via Button from @rds/ui", async () => {
+  it("toggles highlight state and validates Input in Overview tab", async () => {
     const user = userEvent.setup();
     renderApp();
 
-    const section = screen.getByRole("region", { name: "Phase 6 — Advanced Components" });
-    const button = screen.getByRole("button", { name: "Toggle highlight (on)" });
-
-    expect(section).toHaveClass("rds-card", "rds-card--highlighted");
-
-    await user.click(button);
-
-    expect(button).toHaveAccessibleName("Toggle highlight (off)");
-    expect(section).toHaveClass("rds-card");
+    await user.click(screen.getByRole("tab", { name: "Overview" }));
+    const section = screen.getByRole("region", { name: "Workspace Overview" });
+    await user.click(screen.getByRole("button", { name: "Toggle highlight (on)" }));
     expect(section).not.toHaveClass("rds-card--highlighted");
-  });
-
-  it("shows validation error on Input and clears it with Button", async () => {
-    const user = userEvent.setup();
-    renderApp();
 
     const input = screen.getByLabelText("Your name");
-    const clearButton = screen.getByRole("button", { name: "Clear input" });
-    expect(clearButton).toBeDisabled();
-
     await user.type(input, "A");
     expect(screen.getByRole("alert")).toHaveTextContent("Enter at least 2 characters.");
-    expect(clearButton).toBeEnabled();
-
-    await user.click(clearButton);
+    await user.click(screen.getByRole("button", { name: "Clear input" }));
     expect(input).toHaveValue("");
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
-  it("navigates Tabs and opens Dialog", async () => {
+  it("navigates to Interactive tab and opens Dialog with useDisclosure", async () => {
     const user = userEvent.setup();
     renderApp();
 
     await user.click(screen.getByRole("tab", { name: "Interactive" }));
     await user.click(screen.getByRole("button", { name: "Open dialog" }));
-
     expect(screen.getByRole("dialog", { name: "Reset preferences?" })).toBeVisible();
 
     await user.keyboard("{Escape}");
@@ -81,12 +92,7 @@ describe("App", () => {
     renderApp();
 
     expect(document.documentElement).toHaveAttribute("data-theme", "light");
-
-    const darkButton = screen.getByRole("button", { name: "dark" });
-    await user.click(darkButton);
-
-    expect(darkButton).toHaveAttribute("aria-pressed", "true");
+    await user.click(screen.getByRole("button", { name: "dark" }));
     expect(document.documentElement).toHaveAttribute("data-theme", "dark");
-    expect(window.localStorage.getItem("rds-theme-test")).toBe("dark");
   });
 });

@@ -924,7 +924,8 @@ Use apps/ for applications and packages/ for libraries.
 | 7. Docs & Playground | مكتملة | `apps/docs` (توثيق وToken swatches وجداول Props) و`apps/playground` (تجربة Props حية وJSX snippet) — نجاح كل الفحوصات (50 اختباراً) | `0a9b0b9` |
 | 8. Build & Distribution | مكتملة | `scripts/verify-packages.mjs` (`exports`, `dist` hygiene, منع الدورات واعتماد packages على apps، External React، ESM imports) و`pnpm pack --dry-run` للحزم الأربع | `4a4b2e9` |
 | 9. Versioning & Publishing | مكتملة | `@changesets/cli` (`.changeset/config.json` بأمان `access: restricted`)، `LICENSE`, `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md` | `chore/versioning-and-docs` |
-| 10. CI/CD | مكتملة | `.github/workflows/ci.yml` (مع `verify:packages` و`pack --dry-run`) و`.github/workflows/release.yml` (يدوي `workflow_dispatch` مع صلاحيات محدودة وSecrets) | `chore/versioning-and-docs` |
+| 10. CI/CD | مكتملة | `.github/workflows/ci.yml` (مع `verify:packages` و`pack --dry-run` و`Playwright E2E`) و`.github/workflows/release.yml` (يدوي `workflow_dispatch` مع صلاحيات محدودة وSecrets) | `527d59a` |
+| Extensions (Full Target Layout) | مكتملة | `packages/icons` (11 icons)، `packages/hooks` (3 hooks)، توسيع `@rds/ui` إلى 16 مكوناً، Dashboard (Practical Test 1)، وPlaywright E2E (4/4) — 61 اختبار وحدة وتكامل + 4 اختبارات E2E | `feat/icons-and-hooks` |
 
 ## سجل ADR
 

@@ -1,3 +1,5 @@
+import { useDisclosure } from "@rds/hooks";
+import { MoonIcon, SunIcon } from "@rds/icons";
 import type { ThemePreference } from "@rds/theme";
 import { useTheme } from "@rds/theme/react";
 import {
@@ -26,11 +28,14 @@ import {
 import type { CardPadding } from "@rds/ui";
 import { cn, isDefined } from "@rds/utils";
 import { useState } from "react";
+import { Dashboard } from "./Dashboard";
 
 const rawPackages: Array<string | null | undefined> = [
   "@rds/tokens",
   "@rds/theme",
   "@rds/ui",
+  "@rds/icons",
+  "@rds/hooks",
   "@rds/utils",
   null,
   "@rds/tsconfig (internal)",
@@ -44,7 +49,7 @@ export function App() {
   const [highlighted, setHighlighted] = useState(true);
   const [name, setName] = useState("");
   const [padding, setPadding] = useState<CardPadding>("md");
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const dialog = useDisclosure(false);
   const { preference, resolvedTheme, setPreference } = useTheme();
 
   const nameError = name.trim().length === 1 ? "Enter at least 2 characters." : undefined;
@@ -58,7 +63,7 @@ export function App() {
           </Text>
           <Text tone="secondary">
             Consumer app verifying workspace linking, public package <code>exports</code>, tokens,
-            runtime theming, and accessible UI components.
+            runtime theming, icons, hooks, UI components, and dashboard states.
           </Text>
         </div>
 
@@ -71,18 +76,25 @@ export function App() {
               aria-pressed={preference === option}
               onClick={() => setPreference(option)}
             >
+              {option === "light" && <SunIcon size="sm" />}
+              {option === "dark" && <MoonIcon size="sm" />}
               {option}
             </Button>
           ))}
         </div>
       </header>
 
-      <Tabs defaultValue="overview">
+      <Tabs defaultValue="dashboard">
         <TabList aria-label="Demo views">
+          <Tab value="dashboard">Dashboard</Tab>
           <Tab value="overview">Overview</Tab>
           <Tab value="interactive">Interactive</Tab>
           <Tab value="faq">Architecture FAQ</Tab>
         </TabList>
+
+        <TabPanel value="dashboard">
+          <Dashboard />
+        </TabPanel>
 
         <TabPanel value="overview">
           <Card
@@ -93,7 +105,7 @@ export function App() {
           >
             <CardHeader>
               <Text as="h2" id="workspace-status-heading" size="xl" weight="semibold">
-                Phase 6 — Advanced Components
+                Workspace Overview
               </Text>
               <Text size="sm" tone="muted">
                 Active theme: <code>{resolvedTheme}</code> (preference: <code>{preference}</code>)
@@ -156,12 +168,12 @@ export function App() {
                 Dialog &amp; Popover
               </Text>
               <Text size="sm" tone="muted">
-                Keyboard navigation, Escape dismissal, and focus restoration.
+                Powered by <code>useDisclosure</code> from <code>@rds/hooks</code>.
               </Text>
             </CardHeader>
 
             <CardFooter>
-              <Button onClick={() => setDialogOpen(true)}>Open dialog</Button>
+              <Button onClick={dialog.open}>Open dialog</Button>
               <Popover>
                 <PopoverTrigger>Show popover</PopoverTrigger>
                 <PopoverContent>
@@ -195,8 +207,8 @@ export function App() {
       </Tabs>
 
       <Dialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
+        open={dialog.isOpen}
+        onOpenChange={dialog.setIsOpen}
         title="Reset preferences?"
         description="This resets the demo input and card highlight back to defaults."
       >
@@ -204,7 +216,7 @@ export function App() {
           You can press Escape, click outside, or use the buttons below.
         </Text>
         <DialogFooter>
-          <Button variant="secondary" onClick={() => setDialogOpen(false)}>
+          <Button variant="secondary" onClick={dialog.close}>
             Cancel
           </Button>
           <Button
@@ -213,7 +225,7 @@ export function App() {
               setName("");
               setHighlighted(true);
               setPadding("md");
-              setDialogOpen(false);
+              dialog.close();
             }}
           >
             Reset demo

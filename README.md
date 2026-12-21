@@ -8,6 +8,8 @@ A scalable, modular React Design System built with **pnpm Workspaces**, **Turbor
 apps/docs ─────────────┐
 apps/playground ───────┼────> packages/ui ──> packages/utils
 apps/example-app ──────┘      ├──> packages/theme ──> packages/tokens
+                              ├──> packages/icons
+                              ├──> packages/hooks
                               └──> packages/utils
 ```
 
@@ -60,6 +62,7 @@ pnpm typecheck
 pnpm test
 pnpm build
 pnpm verify:packages
+pnpm test:e2e
 pnpm --filter @rds/example-app dev  # http://localhost:5173
 pnpm --filter @rds/docs dev         # http://localhost:5175
 pnpm --filter @rds/playground dev   # http://localhost:5176
@@ -70,8 +73,11 @@ pnpm --filter @rds/playground dev   # http://localhost:5176
 - `tooling/typescript` (`@rds/tsconfig`): Shared TypeScript base, library, and React app configurations.
 - `packages/tokens` (`@rds/tokens`): Framework-agnostic design tokens, CSS custom properties, and JSON output.
 - `packages/theme` (`@rds/theme`): Theme contract, Light/Dark/Custom themes, `themes.css`, and optional React `ThemeProvider`/`useTheme`.
-- `packages/ui` (`@rds/ui`): Accessible React components (`Button`, `Text`, `Input`, `Card`, `Select`, `Dialog`, `Tabs`, `Accordion`, `Popover`) and `@rds/ui/styles.css`.
+- `packages/icons` (`@rds/icons`): Accessible SVG icon library (`aria-hidden` decorative default, `label` for meaningful icons).
+- `packages/hooks` (`@rds/hooks`): Reusable React hooks (`useControllableState`, `useDisclosure`, `useMediaQuery`).
+- `packages/ui` (`@rds/ui`): Accessible React components (16 components: `Button`, `Text`, `Input`, `Card`, `Select`, `Dialog`, `Tabs`, `Accordion`, `Popover`, `Badge`, `Divider`, `Alert`, `Spinner`, `Skeleton`, `Checkbox`, `Switch`) and `@rds/ui/styles.css`.
 - `packages/utils` (`@rds/utils`): Framework-agnostic utility library built to ESM + `.d.ts` in `dist/`.
+- `e2e/` (`@playwright/test`): End-to-end tests across `example-app`, `docs`, and `playground`.
 - `apps/docs` (`@rds/docs`): Documentation website with live token swatches, API prop tables, and theming guides.
 - `apps/playground` (`@rds/playground`): Interactive prop playground with live JSX snippet preview.
 - `apps/example-app` (`@rds/example-app`): React + Vite consumer app verifying public package `exports`.

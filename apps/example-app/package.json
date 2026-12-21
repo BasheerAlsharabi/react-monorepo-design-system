@@ -12,6 +12,8 @@
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
   },
   "dependencies": {
+    "@rds/hooks": "workspace:*",
+    "@rds/icons": "workspace:*",
     "@rds/theme": "workspace:*",
     "@rds/tokens": "workspace:*",
     "@rds/ui": "workspace:*",
