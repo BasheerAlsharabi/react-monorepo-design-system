@@ -5,9 +5,10 @@ A scalable, modular React Design System built with **pnpm Workspaces**, **Turbor
 ## Architecture
 
 ```text
-apps/example-app ──> packages/ui ──> packages/utils
-                 ├──> packages/theme ──> packages/tokens
-                 └──> packages/utils
+apps/docs ─────────────┐
+apps/playground ───────┼────> packages/ui ──> packages/utils
+apps/example-app ──────┘      ├──> packages/theme ──> packages/tokens
+                              └──> packages/utils
 ```
 
 Planned dependency direction (target architecture):
@@ -38,7 +39,7 @@ Rules:
 | 4. Theme System | Implemented | `packages/theme` (`@rds/theme`, `@rds/theme/react`, `@rds/theme/themes.css`) wired into `apps/example-app` |
 | 5. UI Core | Implemented | `packages/ui` (`Button`, `Text`, `Input`, `Card`, `styles.css`) consumed by `apps/example-app` |
 | 6. Advanced Components | Implemented | `Dialog`, `Tabs`, `Accordion`, `Select`, `Popover` in `packages/ui` with keyboard & focus management |
-| 7. Docs & Playground | Planned | `apps/docs`, `apps/playground` |
+| 7. Docs & Playground | Implemented | `apps/docs` (`@rds/docs`, port `5175`) and `apps/playground` (`@rds/playground`, port `5176`) |
 | 8. Build & Distribution | Planned | Full `dist` audit & consumer verification |
 | 9. Versioning & Publishing | Planned | Changesets & SemVer release workflow |
 | 10. CI/CD | Planned | GitHub Actions workflows |
@@ -58,7 +59,9 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
-pnpm --filter @rds/example-app dev
+pnpm --filter @rds/example-app dev  # http://localhost:5173
+pnpm --filter @rds/docs dev         # http://localhost:5175
+pnpm --filter @rds/playground dev   # http://localhost:5176
 ```
 
 ## Workspace Structure (Implemented)
@@ -68,5 +71,7 @@ pnpm --filter @rds/example-app dev
 - `packages/theme` (`@rds/theme`): Theme contract, Light/Dark/Custom themes, `themes.css`, and optional React `ThemeProvider`/`useTheme`.
 - `packages/ui` (`@rds/ui`): Accessible React components (`Button`, `Text`, `Input`, `Card`, `Select`, `Dialog`, `Tabs`, `Accordion`, `Popover`) and `@rds/ui/styles.css`.
 - `packages/utils` (`@rds/utils`): Framework-agnostic utility library built to ESM + `.d.ts` in `dist/`.
+- `apps/docs` (`@rds/docs`): Documentation website with live token swatches, API prop tables, and theming guides.
+- `apps/playground` (`@rds/playground`): Interactive prop playground with live JSX snippet preview.
 - `apps/example-app` (`@rds/example-app`): React + Vite consumer app verifying public package `exports`.
 - `docs/adr/`: Architecture Decision Records.

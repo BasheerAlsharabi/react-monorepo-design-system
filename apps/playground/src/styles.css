@@ -1,0 +1,92 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: var(--rds-font-font-family-sans);
+  line-height: var(--rds-font-line-height-normal);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--rds-color-surface-canvas);
+  color: var(--rds-color-text-primary);
+}
+
+.pg-shell {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: var(--rds-space-8) var(--rds-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rds-space-6);
+}
+
+.pg-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rds-space-4);
+}
+
+.pg-theme-group {
+  display: inline-flex;
+  gap: var(--rds-space-1);
+  padding: var(--rds-space-1);
+  border: var(--rds-border-width-thin) solid var(--rds-color-border-subtle);
+  border-radius: var(--rds-radius-lg);
+  background-color: var(--rds-color-surface-subtle);
+}
+
+.pg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: var(--rds-space-5);
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .pg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pg-stage {
+  min-height: 14rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--rds-space-6);
+  border: var(--rds-border-width-thin) dashed var(--rds-color-border-default);
+  border-radius: var(--rds-radius-lg);
+  background-color: var(--rds-color-surface-subtle);
+}
+
+.pg-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rds-space-3);
+}
+
+.pg-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: var(--rds-space-2);
+  font-size: var(--rds-font-font-size-sm);
+  color: var(--rds-color-text-primary);
+}
+
+.pg-code {
+  margin: 0;
+  padding: var(--rds-space-3) var(--rds-space-4);
+  border-radius: var(--rds-radius-md);
+  border: var(--rds-border-width-thin) solid var(--rds-color-border-subtle);
+  background-color: var(--rds-color-surface-subtle);
+  font-family: var(--rds-font-font-family-mono);
+  font-size: var(--rds-font-font-size-xs);
+  overflow-x: auto;
+}
