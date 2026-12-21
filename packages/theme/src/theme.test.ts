@@ -41,9 +41,10 @@ describe("@rds/theme", () => {
     expect(brandTheme.colors.surface.canvas).toBe(lightTheme.colors.surface.canvas);
   });
 
-  it("generates CSS rules with color-scheme and custom selectors", () => {
+  it("generates CSS rules with color-scheme and higher-specificity root selectors", () => {
     const css = themeToCss(darkTheme);
 
+    expect(css).toContain(':root[data-theme="dark"]');
     expect(css).toContain('[data-theme="dark"] {');
     expect(css).toContain("color-scheme: dark;");
     expect(css).toContain(`--rds-color-surface-canvas: ${primitiveColors.neutral[950]};`);

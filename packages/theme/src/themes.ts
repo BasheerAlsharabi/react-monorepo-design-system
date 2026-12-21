@@ -76,7 +76,8 @@ export function themeToCss(
   options: { selector?: string; prefix?: string } = {},
 ): string {
   const prefix = options.prefix ?? "rds";
-  const selector = options.selector ?? `[data-theme="${theme.name}"]`;
+  const selector =
+    options.selector ?? `:root[data-theme="${theme.name}"],\n[data-theme="${theme.name}"]`;
   const variables = themeToCssVariables(theme, prefix);
   const declarations = [
     `  color-scheme: ${theme.mode};`,

@@ -7,8 +7,12 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = resolve(__dirname, "../dist");
 
 const css = [
-  themeToCss(lightTheme, { selector: ':root, [data-theme="light"]' }),
-  themeToCss(darkTheme, { selector: '[data-theme="dark"]' }),
+  themeToCss(lightTheme, {
+    selector: ':root,\n:root[data-theme="light"],\n[data-theme="light"]',
+  }),
+  themeToCss(darkTheme, {
+    selector: ':root[data-theme="dark"],\n[data-theme="dark"]',
+  }),
 ].join("\n");
 
 mkdirSync(distDir, { recursive: true });
