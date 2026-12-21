@@ -84,13 +84,14 @@
 }
 
 .rds-btn--danger {
-  background-color: var(--rds-color-status-danger);
-  color: var(--rds-color-text-inverse);
-  border-color: var(--rds-color-status-danger);
+  background-color: var(--rds-palette-red-700);
+  color: var(--rds-palette-white);
+  border-color: var(--rds-palette-red-700);
 }
 
 .rds-btn--danger:hover:not(:disabled) {
-  opacity: 0.9;
+  background-color: var(--rds-palette-red-600);
+  border-color: var(--rds-palette-red-600);
 }
 
 .rds-btn__spinner {

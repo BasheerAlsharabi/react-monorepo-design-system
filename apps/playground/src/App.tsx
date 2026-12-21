@@ -57,7 +57,7 @@ export function App() {
       case "Dialog":
         return `<Dialog open={open} onOpenChange={setOpen} title="Preview" closeOnEscape={${String(closeOnEscape)}}>...</Dialog>`;
       case "Popover":
-        return `<Popover><PopoverTrigger>Inspect</PopoverTrigger><PopoverContent>...</PopoverContent></Popover>`;
+        return `<Popover>\n  <PopoverTrigger>Open Popover</PopoverTrigger>\n  <PopoverContent>...</PopoverContent>\n</Popover>`;
     }
   })();
 
