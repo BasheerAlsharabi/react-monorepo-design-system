@@ -45,6 +45,30 @@ describe("App", () => {
     expect(screen.getByText("No matching components")).toBeVisible();
   });
 
+  it("supports TanStack Table sorting, row selection, and column visibility", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    // Sort by Component name ascending -> "Alert" appears first.
+    await user.click(screen.getByRole("button", { name: "Component" }));
+    const firstRow = screen.getAllByRole("row")[1];
+    expect(firstRow).toHaveTextContent("Alert");
+    expect(screen.getByRole("columnheader", { name: "Component" })).toHaveAttribute(
+      "aria-sort",
+      "ascending",
+    );
+
+    // Toggle column visibility for Accessibility.
+    const a11yToggle = screen.getByRole("checkbox", { name: "Accessibility" });
+    expect(screen.getByRole("columnheader", { name: "Accessibility" })).toBeVisible();
+    await user.click(a11yToggle);
+    expect(screen.queryByRole("columnheader", { name: "Accessibility" })).not.toBeInTheDocument();
+
+    // Select all rows on the current page (4 items).
+    await user.click(screen.getByRole("checkbox", { name: "Select page" }));
+    expect(screen.getByText("Showing 4 of 12 items (4 selected)")).toBeVisible();
+  });
+
   it("renders workspace packages resolved from public exports in Overview tab", async () => {
     const user = userEvent.setup();
     renderApp();

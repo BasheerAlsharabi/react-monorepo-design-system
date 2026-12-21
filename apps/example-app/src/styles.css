@@ -111,6 +111,50 @@ body {
   font-weight: var(--rds-font-font-weight-semibold);
 }
 
+.dash-columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rds-space-3);
+}
+
+.dash-sort-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rds-space-1);
+  cursor: pointer;
+}
+
+.dash-sort-btn:hover {
+  color: var(--rds-color-text-primary);
+}
+
+.dash-sort-btn:focus-visible {
+  outline: var(--rds-border-width-medium) solid var(--rds-color-action-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--rds-radius-sm);
+}
+
+.dash-sort-icon {
+  opacity: 0.4;
+  transition: transform var(--rds-motion-duration-fast) var(--rds-motion-easing-standard);
+}
+
+.dash-sort-icon--active {
+  opacity: 1;
+  color: var(--rds-color-action-primary);
+}
+
+.dash-sort-icon--asc {
+  transform: rotate(180deg);
+}
+
 .dash-loading {
   display: flex;
   flex-direction: column;

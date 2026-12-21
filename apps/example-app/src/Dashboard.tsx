@@ -1,5 +1,6 @@
 import {
   AlertCircleIcon,
+  ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   RefreshIcon,
@@ -23,6 +24,20 @@ import {
 } from "@rds/ui";
 import type { BadgeTone } from "@rds/ui";
 import { cn } from "@rds/utils";
+import {
+  createColumnHelper,
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+  type ColumnFiltersState,
+  type PaginationState,
+  type RowSelectionState,
+  type SortingState,
+  type VisibilityState,
+} from "@tanstack/react-table";
 import { useState } from "react";
 
 type ComponentStatus = "stable" | "beta" | "planned";
@@ -136,46 +151,116 @@ const statusTone: Record<ComponentStatus, BadgeTone> = {
   planned: "neutral",
 };
 
-const PAGE_SIZE = 4;
+const columnHelper = createColumnHelper<RegistryItem>();
+
+const columns = [
+  columnHelper.display({
+    id: "select",
+    enableSorting: false,
+    enableHiding: false,
+    header: ({ table }) => (
+      <Checkbox
+        label="Select page"
+        checked={table.getIsAllPageRowsSelected()}
+        onChange={table.getToggleAllPageRowsSelectedHandler()}
+      />
+    ),
+    cell: ({ row }) => (
+      <Checkbox
+        label={`Select ${row.original.name}`}
+        checked={row.getIsSelected()}
+        onChange={row.getToggleSelectedHandler()}
+      />
+    ),
+  }),
+  columnHelper.accessor("name", {
+    header: "Component",
+    enableHiding: false,
+    cell: (info) => <strong>{info.getValue()}</strong>,
+  }),
+  columnHelper.accessor("group", {
+    header: "Group",
+    filterFn: "equalsString",
+  }),
+  columnHelper.accessor("status", {
+    header: "Status",
+    filterFn: "equalsString",
+    cell: (info) => {
+      const value = info.getValue();
+      return <Badge tone={statusTone[value]}>{value}</Badge>;
+    },
+  }),
+  columnHelper.accessor("a11y", {
+    header: "Accessibility",
+  }),
+];
 
 export function Dashboard() {
-  const [query, setQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [groupFilter, setGroupFilter] = useState<string>("all");
-  const [page, setPage] = useState(1);
+  const [globalFilter, setGlobalFilter] = useState("");
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 4 });
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [viewState, setViewState] = useState<DataViewState>("ready");
   const [compact, setCompact] = useState(false);
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-  const normalizedQuery = query.trim().toLowerCase();
-  const filteredItems =
-    viewState === "empty"
-      ? []
-      : registryItems.filter((item) => {
-          const matchesQuery =
-            !normalizedQuery ||
-            item.name.toLowerCase().includes(normalizedQuery) ||
-            item.group.toLowerCase().includes(normalizedQuery);
-          const matchesStatus = statusFilter === "all" || item.status === statusFilter;
-          const matchesGroup = groupFilter === "all" || item.group === groupFilter;
-          return matchesQuery && matchesStatus && matchesGroup;
-        });
+  const tableData = viewState === "empty" ? [] : registryItems;
 
-  const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
-  const safePage = Math.min(page, totalPages);
-  const pagedItems = filteredItems.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const table = useReactTable({
+    data: tableData,
+    columns,
+    state: {
+      globalFilter,
+      columnFilters,
+      sorting,
+      pagination,
+      rowSelection,
+      columnVisibility,
+    },
+    getRowId: (row) => row.id,
+    enableRowSelection: true,
+    onGlobalFilterChange: (updater) => {
+      setGlobalFilter(updater);
+      setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+    },
+    onColumnFiltersChange: (updater) => {
+      setColumnFilters(updater);
+      setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+    },
+    onSortingChange: setSorting,
+    onPaginationChange: setPagination,
+    onRowSelectionChange: setRowSelection,
+    onColumnVisibilityChange: setColumnVisibility,
+    globalFilterFn: (row, _columnId, filterValue: string) => {
+      const query = filterValue.trim().toLowerCase();
+      if (!query) {
+        return true;
+      }
+      return (
+        row.original.name.toLowerCase().includes(query) ||
+        row.original.group.toLowerCase().includes(query)
+      );
+    },
+    getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+  });
 
-  const toggleRow = (id: string) => {
-    setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
-  };
+  const statusFilter = (table.getColumn("status")?.getFilterValue() as string | undefined) ?? "all";
+  const groupFilter = (table.getColumn("group")?.getFilterValue() as string | undefined) ?? "all";
+
+  const filteredCount = table.getFilteredRowModel().rows.length;
+  const pageCount = Math.max(1, table.getPageCount());
+  const currentPage = table.getState().pagination.pageIndex + 1;
+  const selectedCount = Object.keys(rowSelection).length;
 
   const resetFilters = () => {
-    setQuery("");
-    setStatusFilter("all");
-    setGroupFilter("all");
-    setPage(1);
+    setGlobalFilter("");
+    setColumnFilters([]);
+    setSorting([]);
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
     setViewState("ready");
   };
 
@@ -188,7 +273,8 @@ export function Dashboard() {
               Component Registry Dashboard
             </Text>
             <Text size="sm" tone="muted">
-              Search, filter, paginate, and inspect Loading / Error / Empty states.
+              Powered by TanStack Table: sorting, filtering, pagination, row selection, and column
+              visibility.
             </Text>
           </div>
           <Switch label="Compact rows" checked={compact} onCheckedChange={setCompact} />
@@ -202,21 +288,19 @@ export function Dashboard() {
             <Input
               label="Search components"
               placeholder="Search by name or group..."
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setPage(1);
-              }}
+              value={globalFilter}
+              onChange={(event) => table.setGlobalFilter(event.target.value)}
             />
           </div>
 
           <Select
             label="Status"
             value={statusFilter}
-            onChange={(event) => {
-              setStatusFilter(event.target.value);
-              setPage(1);
-            }}
+            onChange={(event) =>
+              table
+                .getColumn("status")
+                ?.setFilterValue(event.target.value === "all" ? undefined : event.target.value)
+            }
             options={[
               { value: "all", label: "All statuses" },
               { value: "stable", label: "stable" },
@@ -228,10 +312,11 @@ export function Dashboard() {
           <Select
             label="Group"
             value={groupFilter}
-            onChange={(event) => {
-              setGroupFilter(event.target.value);
-              setPage(1);
-            }}
+            onChange={(event) =>
+              table
+                .getColumn("group")
+                ?.setFilterValue(event.target.value === "all" ? undefined : event.target.value)
+            }
             options={[
               { value: "all", label: "All groups" },
               { value: "Core", label: "Core" },
@@ -253,6 +338,25 @@ export function Dashboard() {
               { value: "empty", label: "Empty" },
             ]}
           />
+        </div>
+
+        <div className="dash-columns" role="group" aria-label="Toggle columns">
+          <Text size="xs" tone="muted">
+            Columns:
+          </Text>
+          {table
+            .getAllLeafColumns()
+            .filter((column) => column.getCanHide())
+            .map((column) => (
+              <Checkbox
+                key={column.id}
+                label={
+                  typeof column.columnDef.header === "string" ? column.columnDef.header : column.id
+                }
+                checked={column.getIsVisible()}
+                onChange={column.getToggleVisibilityHandler()}
+              />
+            ))}
         </div>
 
         <Divider />
@@ -286,7 +390,7 @@ export function Dashboard() {
           </Alert>
         )}
 
-        {(viewState === "ready" || viewState === "empty") && filteredItems.length === 0 && (
+        {(viewState === "ready" || viewState === "empty") && filteredCount === 0 && (
           <Alert tone="info" title="No matching components">
             <Text size="sm" tone="secondary">
               Try clearing your search query or changing the selected filters.
@@ -299,37 +403,58 @@ export function Dashboard() {
           </Alert>
         )}
 
-        {viewState === "ready" && filteredItems.length > 0 && (
+        {viewState === "ready" && filteredCount > 0 && (
           <>
             <div className="dash-table-wrap">
               <table className={cn("dash-table", { "dash-table--compact": compact })}>
                 <thead>
-                  <tr>
-                    <th>Select</th>
-                    <th>Component</th>
-                    <th>Group</th>
-                    <th>Status</th>
-                    <th>Accessibility</th>
-                  </tr>
+                  {table.getHeaderGroups().map((headerGroup) => (
+                    <tr key={headerGroup.id}>
+                      {headerGroup.headers.map((header) => {
+                        const sortState = header.column.getIsSorted();
+                        const ariaSort =
+                          sortState === "asc"
+                            ? "ascending"
+                            : sortState === "desc"
+                              ? "descending"
+                              : header.column.getCanSort()
+                                ? "none"
+                                : undefined;
+
+                        return (
+                          <th key={header.id} aria-sort={ariaSort}>
+                            {header.isPlaceholder ? null : header.column.getCanSort() ? (
+                              <button
+                                type="button"
+                                className="dash-sort-btn"
+                                onClick={header.column.getToggleSortingHandler()}
+                              >
+                                {flexRender(header.column.columnDef.header, header.getContext())}
+                                <ChevronDownIcon
+                                  size="sm"
+                                  className={cn("dash-sort-icon", {
+                                    "dash-sort-icon--asc": sortState === "asc",
+                                    "dash-sort-icon--active": Boolean(sortState),
+                                  })}
+                                />
+                              </button>
+                            ) : (
+                              flexRender(header.column.columnDef.header, header.getContext())
+                            )}
+                          </th>
+                        );
+                      })}
+                    </tr>
+                  ))}
                 </thead>
                 <tbody>
-                  {pagedItems.map((item) => (
-                    <tr key={item.id}>
-                      <td>
-                        <Checkbox
-                          label={`Select ${item.name}`}
-                          checked={selectedIds.includes(item.id)}
-                          onChange={() => toggleRow(item.id)}
-                        />
-                      </td>
-                      <td>
-                        <strong>{item.name}</strong>
-                      </td>
-                      <td>{item.group}</td>
-                      <td>
-                        <Badge tone={statusTone[item.status]}>{item.status}</Badge>
-                      </td>
-                      <td>{item.a11y}</td>
+                  {table.getRowModel().rows.map((row) => (
+                    <tr key={row.id}>
+                      {row.getVisibleCells().map((cell) => (
+                        <td key={cell.id}>
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </td>
+                      ))}
                     </tr>
                   ))}
                 </tbody>
@@ -338,28 +463,28 @@ export function Dashboard() {
 
             <div className="dash-pagination">
               <Text size="sm" tone="muted">
-                Showing {pagedItems.length} of {filteredItems.length} items
-                {selectedIds.length > 0 ? ` (${selectedIds.length} selected)` : ""}
+                Showing {table.getRowModel().rows.length} of {filteredCount} items
+                {selectedCount > 0 ? ` (${selectedCount} selected)` : ""}
               </Text>
 
               <div className="dash-pagination__controls">
                 <Button
                   size="sm"
                   variant="secondary"
-                  disabled={safePage <= 1}
-                  onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+                  disabled={!table.getCanPreviousPage()}
+                  onClick={() => table.previousPage()}
                 >
                   <ChevronLeftIcon size="sm" />
                   Previous
                 </Button>
                 <Text size="sm">
-                  Page {safePage} of {totalPages}
+                  Page {currentPage} of {pageCount}
                 </Text>
                 <Button
                   size="sm"
                   variant="secondary"
-                  disabled={safePage >= totalPages}
-                  onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+                  disabled={!table.getCanNextPage()}
+                  onClick={() => table.nextPage()}
                 >
                   Next
                   <ChevronRightIcon size="sm" />

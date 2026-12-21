@@ -1,13 +1,20 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("example-app", () => {
-  test("supports Dashboard search, filtering, pagination, and state simulation", async ({
+  test("supports Dashboard search, sorting, filtering, pagination, and state simulation", async ({
     page,
   }) => {
     await page.goto("http://localhost:4173");
 
     await expect(page.getByRole("heading", { name: "Component Registry Dashboard" })).toBeVisible();
     await expect(page.getByText("Page 1 of 3")).toBeVisible();
+
+    // TanStack Table sorting & column visibility
+    await page.getByRole("button", { name: "Component" }).click();
+    await expect(page.getByRole("row").nth(1)).toContainText("Alert");
+
+    await page.getByRole("checkbox", { name: "Accessibility" }).uncheck();
+    await expect(page.getByRole("columnheader", { name: "Accessibility" })).toHaveCount(0);
 
     await page.getByRole("button", { name: "Next" }).click();
     await expect(page.getByText("Page 2 of 3")).toBeVisible();
@@ -37,17 +44,31 @@ test.describe("example-app", () => {
   });
 });
 
-test.describe("docs", () => {
-  test("renders live tokens and component API tables", async ({ page }) => {
+test.describe("docs portal & TanStack Router", () => {
+  test("renders Projects Portal, navigates to details, docs, and handles 404 reloads", async ({
+    page,
+  }) => {
     await page.goto("http://localhost:4175");
+    await expect(page.getByRole("heading", { name: "React Monorepo Design System" })).toBeVisible();
 
-    await page.getByRole("button", { name: "Design Tokens" }).click();
+    await page.getByLabel("Search projects").fill("dark-mode");
+    await expect(page.getByRole("heading", { name: "@rds/theme" })).toBeVisible();
+
+    await page.goto("http://localhost:4175/projects/ui");
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "@rds/ui" })).toBeVisible();
+
+    await page.goto("http://localhost:4175/docs?section=tokens");
+    await page.reload();
     await expect(page.getByRole("heading", { name: "Semantic Colors" })).toBeVisible();
     await expect(page.getByText("--rds-color-surface-canvas")).toBeVisible();
 
     await page.getByRole("button", { name: "Components" }).click();
     await expect(page.getByRole("heading", { name: "Button" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Popover" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Switch" })).toBeVisible();
+
+    await page.goto("http://localhost:4175/unknown-route");
+    await expect(page.getByText("404 — Page not found")).toBeVisible();
   });
 });
 

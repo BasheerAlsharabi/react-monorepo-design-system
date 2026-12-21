@@ -18,6 +18,7 @@
     "@rds/tokens": "workspace:*",
     "@rds/ui": "workspace:*",
     "@rds/utils": "workspace:*",
+    "@tanstack/react-table": "^8.21.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
