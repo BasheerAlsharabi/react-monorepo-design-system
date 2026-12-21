@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Lint, Typecheck, Test & Build
+    name: Lint, Typecheck, Test, Build & Package Audit
     runs-on: ubuntu-latest
 
     steps:
@@ -48,3 +48,9 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Verify publishable packages
+        run: pnpm verify:packages
+
+      - name: Dry-run package tarballs
+        run: pnpm --filter "@rds/utils" --filter "@rds/tokens" --filter "@rds/theme" --filter "@rds/ui" pack --dry-run

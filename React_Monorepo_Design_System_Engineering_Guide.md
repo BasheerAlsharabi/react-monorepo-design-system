@@ -914,7 +914,7 @@ Use apps/ for applications and packages/ for libraries.
 
 | المرحلة | الحالة | دليل الإنجاز | Commit/PR |
 |---|---|---|---|
-| 0. Repository & Environment | قيد الإكمال (بانتظار ربط GitHub remote) | Node `v22.19.0`, pnpm `11.15.1`, Git `2.51.0`, `git init` على `main`, `.gitignore`, `.npmrc`, `README.md`, ADRs | — |
+| 0. Repository & Environment | مكتملة | Node `v22.19.0`, pnpm `11.15.1`, Git `2.51.0`, `origin` مرتبط ومرفوع على GitHub، `.gitignore`, `.npmrc`, `.gitattributes`, `LICENSE`, `CONTRIBUTING.md`, `README.md`, ADRs | `85dc6cc` |
 | 1. Monorepo Foundation | مكتملة | `pnpm-workspace.yaml`, `turbo.json`, `@rds/tsconfig`, `@rds/utils`, `@rds/example-app`; نجاح `pnpm install`, `pnpm build`, `pnpm typecheck` وفحص `dist` | `85dc6cc` |
 | 2. Quality Tooling | مكتملة | ESLint 9, Prettier, Vitest (`@rds/utils`: 8 tests, `@rds/example-app`: 2 tests), RTL, `.github/workflows/ci.yml` — نجاح `format:check`, `lint`, `typecheck`, `test`, `build` | `a7fe6ea` |
 | 3. Design Tokens | مكتملة | `@rds/tokens` (Primitive + Semantic + CSS variables + JSON + types + generator + 4 tests) و`ADR-0004` — نجاح `format:check`, `lint`, `typecheck`, `test`, `build` وفحص `dist` | `0822680` |
@@ -922,9 +922,9 @@ Use apps/ for applications and packages/ for libraries.
 | 5. UI Core | مكتملة | `@rds/ui` (`Button`, `Text`, `Input`, `Card`, `styles.css`, Accessibility semantics, 12 tests) واستهلاك في `@rds/example-app` — نجاح كل الفحوصات (35 اختباراً) | `74424a5` |
 | 6. Advanced Components | مكتملة | `@rds/ui` (`Dialog`, `Tabs`, `Accordion`, `Select`, `Popover`, keyboard/focus management) واستعراض في `@rds/example-app` — نجاح كل الفحوصات (46 اختباراً) | `99b3ed0` |
 | 7. Docs & Playground | مكتملة | `apps/docs` (توثيق وToken swatches وجداول Props) و`apps/playground` (تجربة Props حية وJSX snippet) — نجاح كل الفحوصات (50 اختباراً) | `0a9b0b9` |
-| 8. Build & Distribution | مكتملة | `scripts/verify-packages.mjs` (`exports`, `dist` hygiene, منع الدورات واعتماد packages على apps، External React، ESM imports) و`pnpm pack --dry-run` للحزم الأربع | `build/distribution-audit` |
-| 9. Versioning & Publishing | لم تبدأ | Changesets/release | — |
-| 10. CI/CD | لم تبدأ | GitHub Actions | — |
+| 8. Build & Distribution | مكتملة | `scripts/verify-packages.mjs` (`exports`, `dist` hygiene, منع الدورات واعتماد packages على apps، External React، ESM imports) و`pnpm pack --dry-run` للحزم الأربع | `4a4b2e9` |
+| 9. Versioning & Publishing | مكتملة | `@changesets/cli` (`.changeset/config.json` بأمان `access: restricted`)، `LICENSE`, `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md` | `chore/versioning-and-docs` |
+| 10. CI/CD | مكتملة | `.github/workflows/ci.yml` (مع `verify:packages` و`pack --dry-run`) و`.github/workflows/release.yml` (يدوي `workflow_dispatch` مع صلاحيات محدودة وSecrets) | `chore/versioning-and-docs` |
 
 ## سجل ADR
 
@@ -1025,9 +1025,9 @@ Use apps/ for applications and packages/ for libraries.
 - [x] إنشاء مجلد المشروع.
 - [x] تهيئة Git. (`main`)
 - [x] إنشاء `.gitignore`.
-- [ ] إنشاء GitHub repository.
-- [ ] ربط `origin`.
-- [ ] إنشاء أول Commit ورفعه.
+- [x] إنشاء GitHub repository.
+- [x] ربط `origin`.
+- [x] إنشاء أول Commit ورفعه.
 - [x] إنشاء `pnpm-workspace.yaml`.
 - [x] إنشاء Root `package.json`.
 - [x] إنشاء `turbo.json`.

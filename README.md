@@ -32,7 +32,7 @@ Rules:
 
 | Phase | Status | Scope |
 |---|---|---|
-| 0. Repository & Environment | In progress (awaiting GitHub remote) | Git, `.gitignore`, `.npmrc`, `README.md`, ADRs |
+| 0. Repository & Environment | Implemented | Git (`origin` connected), `.gitignore`, `.npmrc`, `.gitattributes`, `LICENSE`, `CONTRIBUTING.md`, ADRs |
 | 1. Monorepo Foundation | Implemented | `pnpm-workspace.yaml`, `turbo.json`, `@rds/tsconfig`, `@rds/utils`, `@rds/example-app` |
 | 2. Quality Tooling | Implemented | ESLint 9, Prettier, Vitest, React Testing Library, `.github/workflows/ci.yml` |
 | 3. Design Tokens | Implemented | `packages/tokens` (`@rds/tokens`: TS, `tokens.css`, `tokens.json`, `ADR-0004`) |
@@ -41,8 +41,8 @@ Rules:
 | 6. Advanced Components | Implemented | `Dialog`, `Tabs`, `Accordion`, `Select`, `Popover` in `packages/ui` with keyboard & focus management |
 | 7. Docs & Playground | Implemented | `apps/docs` (`@rds/docs`, port `5175`) and `apps/playground` (`@rds/playground`, port `5176`) |
 | 8. Build & Distribution | Implemented | `scripts/verify-packages.mjs` (`pnpm verify:packages`) + `pnpm pack --dry-run` verified across all 4 packages |
-| 9. Versioning & Publishing | Planned | Changesets & SemVer release workflow |
-| 10. CI/CD | Planned | GitHub Actions workflows |
+| 9. Versioning & Publishing | Implemented | `@changesets/cli` (`.changeset/config.json`), `CONTRIBUTING.md`, `LICENSE`, `.github/PULL_REQUEST_TEMPLATE.md` |
+| 10. CI/CD | Implemented | `.github/workflows/ci.yml` (includes package audit & pack dry-run) and manual `.github/workflows/release.yml` |
 
 ## Prerequisites
 
