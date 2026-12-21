@@ -1,0 +1,16 @@
+{
+  "name": "@rds/tsconfig",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared TypeScript configurations for the React Monorepo Design System",
+  "exports": {
+    "./base.json": "./base.json",
+    "./library.json": "./library.json",
+    "./react-app.json": "./react-app.json"
+  },
+  "files": [
+    "base.json",
+    "library.json",
+    "react-app.json"
+  ]
+}

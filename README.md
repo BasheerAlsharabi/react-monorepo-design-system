@@ -1,0 +1,64 @@
+# React Monorepo Design System
+
+A scalable, modular React Design System built with **pnpm Workspaces**, **Turborepo**, **TypeScript**, and **Vite**, following [`React_Monorepo_Design_System_Engineering_Guide.md`](./React_Monorepo_Design_System_Engineering_Guide.md).
+
+## Architecture
+
+```text
+apps/example-app ──> packages/utils
+```
+
+Planned dependency direction (target architecture):
+
+```text
+apps/docs ─────────────┐
+apps/playground ───────┼────> packages/ui
+apps/example-app ──────┘             │
+                                     ├──> packages/theme ──> packages/tokens
+                                     ├──> packages/icons
+                                     ├──> packages/hooks
+                                     └──> packages/utils
+```
+
+Rules:
+- `apps/` may consume `packages/`; `packages/` must never depend on `apps/`.
+- No circular dependencies between packages.
+- Consumer apps import packages through their public `exports` (`dist/`), never internal `src/` paths.
+
+## Current Status
+
+| Phase | Status | Scope |
+|---|---|---|
+| 0. Repository & Environment | In progress (awaiting GitHub remote) | Git, `.gitignore`, `.npmrc`, `README.md`, ADRs |
+| 1. Monorepo Foundation | Implemented | `pnpm-workspace.yaml`, `turbo.json`, `@rds/tsconfig`, `@rds/utils`, `@rds/example-app` |
+| 2. Quality Tooling | Planned | ESLint, Prettier, Vitest, React Testing Library, initial CI |
+| 3. Design Tokens | Planned | `packages/tokens` |
+| 4. Theme System | Planned | `packages/theme` |
+| 5. UI Core | Planned | `packages/ui` |
+| 6. Advanced Components | Planned | Dialog, Select, Popover, Tabs, Accordion |
+| 7. Docs & Playground | Planned | `apps/docs`, `apps/playground` |
+| 8. Build & Distribution | Planned | Full `dist` audit & consumer verification |
+| 9. Versioning & Publishing | Planned | Changesets & SemVer release workflow |
+| 10. CI/CD | Planned | GitHub Actions workflows |
+
+## Prerequisites
+
+- **Node.js**: >= 22.0.0 (verified with v22.19.0)
+- **pnpm**: >= 10.0.0 (verified with v11.15.1)
+- **Git**: verified with v2.51.0
+
+## Quick Start
+
+```powershell
+pnpm install
+pnpm build
+pnpm typecheck
+pnpm --filter @rds/example-app dev
+```
+
+## Workspace Structure (Implemented)
+
+- `tooling/typescript` (`@rds/tsconfig`): Shared TypeScript base, library, and React app configurations.
+- `packages/utils` (`@rds/utils`): Framework-agnostic utility library built to ESM + `.d.ts` in `dist/`.
+- `apps/example-app` (`@rds/example-app`): React + Vite consumer app verifying public package `exports`.
+- `docs/adr/`: Architecture Decision Records.
