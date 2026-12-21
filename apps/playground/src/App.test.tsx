@@ -32,4 +32,19 @@ describe("@rds/playground", () => {
 
     expect(screen.getByRole("dialog", { name: "Dialog Preview" })).toBeVisible();
   });
+
+  it("previews extended components including Alert and Switch", async () => {
+    const user = userEvent.setup();
+    renderPlayground();
+
+    await user.selectOptions(screen.getByLabelText("Component"), "Alert");
+    await user.selectOptions(screen.getByLabelText("Tone"), "danger");
+    expect(screen.getByRole("alert")).toHaveTextContent("Heads up");
+
+    await user.selectOptions(screen.getByLabelText("Component"), "Switch");
+    const toggle = screen.getByRole("switch", { name: "Enable feature" });
+    expect(toggle).toHaveAttribute("aria-checked", "false");
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-checked", "true");
+  });
 });
