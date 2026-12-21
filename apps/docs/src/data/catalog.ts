@@ -7,7 +7,7 @@ export type PropDoc = {
 
 export type ComponentDoc = {
   name: string;
-  group: "Core" | "Forms" | "Layout" | "Interaction";
+  group: "Core" | "Forms" | "Layout" | "Interaction" | "Feedback";
   summary: string;
   a11y: string;
   usage: string;
@@ -235,6 +235,153 @@ export const componentDocs: ComponentDoc[] = [
         type: '"bottom" | "top"',
         defaultValue: '"bottom"',
         description: "Placement side.",
+      },
+    ],
+  },
+  {
+    name: "Badge",
+    group: "Core",
+    summary: "Compact status or metadata pill driven by semantic tones.",
+    a11y: "Uses semantic foreground/background status tokens for readable contrast.",
+    usage: `<Badge tone="success">stable</Badge>`,
+    props: [
+      {
+        name: "tone",
+        type: '"neutral" | "info" | "success" | "warning" | "danger"',
+        defaultValue: '"neutral"',
+        description: "Semantic status tone.",
+      },
+    ],
+  },
+  {
+    name: "Divider",
+    group: "Layout",
+    summary: "Subtle horizontal or vertical structural separator.",
+    a11y: "Uses native <hr> with explicit aria-orientation.",
+    usage: `<Divider orientation="horizontal" />`,
+    props: [
+      {
+        name: "orientation",
+        type: '"horizontal" | "vertical"',
+        defaultValue: '"horizontal"',
+        description: "Separator axis.",
+      },
+    ],
+  },
+  {
+    name: "Alert",
+    group: "Feedback",
+    summary: "Contextual status or error message banner.",
+    a11y: "Maps warning/danger to role='alert' and info/success to role='status'.",
+    usage: `<Alert tone="danger" title="Error">Request failed.</Alert>`,
+    props: [
+      {
+        name: "tone",
+        type: '"info" | "success" | "warning" | "danger"',
+        defaultValue: '"info"',
+        description: "Semantic tone and ARIA live region role.",
+      },
+      {
+        name: "title",
+        type: "string",
+        defaultValue: "—",
+        description: "Optional banner heading.",
+      },
+    ],
+  },
+  {
+    name: "Spinner",
+    group: "Feedback",
+    summary: "Animated circular progress indicator.",
+    a11y: "Uses role='status' with customizable aria-label and honors prefers-reduced-motion.",
+    usage: `<Spinner size="sm" label="Loading members" />`,
+    props: [
+      {
+        name: "size",
+        type: '"sm" | "md" | "lg"',
+        defaultValue: '"md"',
+        description: "Diameter.",
+      },
+      {
+        name: "label",
+        type: "string",
+        defaultValue: '"Loading..."',
+        description: "Accessible status label.",
+      },
+    ],
+  },
+  {
+    name: "Skeleton",
+    group: "Feedback",
+    summary: "Placeholder block displayed while content loads.",
+    a11y: "Marked aria-hidden='true' and disables pulse animation under prefers-reduced-motion.",
+    usage: `<Skeleton width="100%" height="2.25rem" />`,
+    props: [
+      {
+        name: "width",
+        type: "string | number",
+        defaultValue: '"100%"',
+        description: "Block width.",
+      },
+      {
+        name: "height",
+        type: "string | number",
+        defaultValue: '"1rem"',
+        description: "Block height.",
+      },
+      {
+        name: "rounded",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Pill/circle radius.",
+      },
+    ],
+  },
+  {
+    name: "Checkbox",
+    group: "Forms",
+    summary: "Labeled native checkbox with optional helper text.",
+    a11y: "Auto-generates id with useId() and links hint via aria-describedby.",
+    usage: `<Checkbox label="Accept terms" hint="Required" />`,
+    props: [
+      {
+        name: "label",
+        type: "string",
+        defaultValue: "—",
+        description: "Associated <label> text.",
+      },
+      {
+        name: "hint",
+        type: "string",
+        defaultValue: "—",
+        description: "Optional helper text.",
+      },
+    ],
+  },
+  {
+    name: "Switch",
+    group: "Forms",
+    summary: "Accessible toggle control for binary settings.",
+    a11y: "Uses role='switch' with aria-checked and :focus-visible outline.",
+    usage: `<Switch label="Compact rows" checked={compact} onCheckedChange={setCompact} />`,
+    props: [
+      {
+        name: "label",
+        type: "string",
+        defaultValue: "—",
+        description: "Associated <label> text.",
+      },
+      {
+        name: "checked",
+        type: "boolean",
+        defaultValue: "—",
+        description: "Controlled toggle state.",
+      },
+      {
+        name: "onCheckedChange",
+        type: "(checked: boolean) => void",
+        defaultValue: "—",
+        description: "Callback invoked on toggle.",
       },
     ],
   },

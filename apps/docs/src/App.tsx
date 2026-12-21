@@ -5,7 +5,8 @@ import { Button, Card, CardBody, CardHeader, Text } from "@rds/ui";
 import { useState } from "react";
 import { componentDocs } from "./data/catalog";
 
-type SectionId = "getting-started" | "architecture" | "tokens" | "theming" | "components" | "a11y";
+type SectionId =
+  "getting-started" | "architecture" | "tokens" | "theming" | "components" | "icons-hooks" | "a11y";
 
 const navItems: Array<{ id: SectionId; label: string }> = [
   { id: "getting-started", label: "Getting Started" },
@@ -13,6 +14,7 @@ const navItems: Array<{ id: SectionId; label: string }> = [
   { id: "tokens", label: "Design Tokens" },
   { id: "theming", label: "Theming" },
   { id: "components", label: "Components" },
+  { id: "icons-hooks", label: "Icons & Hooks" },
   { id: "a11y", label: "Accessibility" },
 ];
 
@@ -119,8 +121,10 @@ import { Button } from "@rds/ui";`}
               <pre className="docs-code">
                 {`apps/docs ─────────────┐
 apps/playground ───────┼────> packages/ui ──> packages/utils
-apps/example-app ──────┘      (CSS vars)
-                       └────> packages/theme ──> packages/tokens`}
+apps/example-app ──────┘      ├──> packages/theme ──> packages/tokens
+                              ├──> packages/icons
+                              ├──> packages/hooks
+                              └──> packages/utils`}
               </pre>
               <Text size="sm" tone="secondary">
                 Applications consume packages strictly through built <code>dist/</code> exports.
@@ -284,6 +288,52 @@ const css = themeToCss(brandTheme);`}
               </CardBody>
             </Card>
           ))}
+
+        {section === "icons-hooks" && (
+          <>
+            <Card>
+              <CardHeader>
+                <Text as="h2" size="xl" weight="semibold">
+                  @rds/icons
+                </Text>
+                <Text size="sm" tone="secondary">
+                  11 accessible inline SVG icons plus the <code>createIcon()</code> factory. Omit{" "}
+                  <code>label</code> for decorative icons (<code>aria-hidden=&quot;true&quot;</code>
+                  ) or provide <code>label</code> for standalone icons (
+                  <code>role=&quot;img&quot;</code>
+                  ).
+                </Text>
+              </CardHeader>
+              <CardBody>
+                <pre className="docs-code">
+                  {`import { SearchIcon, SunIcon, MoonIcon, CheckIcon } from "@rds/icons";
+
+<SearchIcon size="sm" />
+<CheckIcon size={18} label="Completed" />`}
+                </pre>
+              </CardBody>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <Text as="h2" size="xl" weight="semibold">
+                  @rds/hooks
+                </Text>
+                <Text size="sm" tone="secondary">
+                  Reusable React hooks with React as a <code>peerDependency</code>.
+                </Text>
+              </CardHeader>
+              <CardBody>
+                <pre className="docs-code">
+                  {`import { useControllableState, useDisclosure, useMediaQuery } from "@rds/hooks";
+
+const dialog = useDisclosure(false);
+const isDesktop = useMediaQuery("(min-width: 768px)");`}
+                </pre>
+              </CardBody>
+            </Card>
+          </>
+        )}
 
         {section === "a11y" && (
           <Card>

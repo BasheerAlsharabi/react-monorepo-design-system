@@ -30,8 +30,13 @@ describe("@rds/docs", () => {
 
     await user.click(screen.getByRole("button", { name: "Components" }));
     expect(screen.getByRole("heading", { name: "Button" })).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Dialog" })).toBeVisible();
     expect(screen.getByRole("heading", { name: "Popover" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Switch" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Badge" })).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Icons & Hooks" }));
+    expect(screen.getByRole("heading", { name: "@rds/icons" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "@rds/hooks" })).toBeVisible();
   });
 
   it("switches theme at runtime", async () => {
