@@ -921,8 +921,8 @@ Use apps/ for applications and packages/ for libraries.
 | 4. Theme System | مكتملة | `@rds/theme` (Light/Dark/Custom, `themes.css` مع `:root[data-theme]`, runtime helpers, optional `@rds/theme/react`, 7 tests) واستهلاك حي في `@rds/example-app` | `be10e1d` |
 | 5. UI Core | مكتملة | `@rds/ui` (`Button`, `Text`, `Input`, `Card`, `styles.css`, Accessibility semantics, 12 tests) واستهلاك في `@rds/example-app` — نجاح كل الفحوصات (35 اختباراً) | `74424a5` |
 | 6. Advanced Components | مكتملة | `@rds/ui` (`Dialog`, `Tabs`, `Accordion`, `Select`, `Popover`, keyboard/focus management) واستعراض في `@rds/example-app` — نجاح كل الفحوصات (46 اختباراً) | `99b3ed0` |
-| 7. Docs & Playground | مكتملة | `apps/docs` (توثيق وToken swatches وجداول Props) و`apps/playground` (تجربة Props حية وJSX snippet) — نجاح كل الفحوصات (50 اختباراً) | `feat/docs-and-playground` |
-| 8. Build & Distribution | لم تبدأ | dist وconsumer test | — |
+| 7. Docs & Playground | مكتملة | `apps/docs` (توثيق وToken swatches وجداول Props) و`apps/playground` (تجربة Props حية وJSX snippet) — نجاح كل الفحوصات (50 اختباراً) | `0a9b0b9` |
+| 8. Build & Distribution | مكتملة | `scripts/verify-packages.mjs` (`exports`, `dist` hygiene, منع الدورات واعتماد packages على apps، External React، ESM imports) و`pnpm pack --dry-run` للحزم الأربع | `build/distribution-audit` |
 | 9. Versioning & Publishing | لم تبدأ | Changesets/release | — |
 | 10. CI/CD | لم تبدأ | GitHub Actions | — |
 

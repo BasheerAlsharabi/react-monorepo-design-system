@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "verify:packages": "node scripts/verify-packages.mjs",
     "clean": "turbo run clean"
   },
   "devDependencies": {

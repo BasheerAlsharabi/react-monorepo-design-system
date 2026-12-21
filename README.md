@@ -40,7 +40,7 @@ Rules:
 | 5. UI Core | Implemented | `packages/ui` (`Button`, `Text`, `Input`, `Card`, `styles.css`) consumed by `apps/example-app` |
 | 6. Advanced Components | Implemented | `Dialog`, `Tabs`, `Accordion`, `Select`, `Popover` in `packages/ui` with keyboard & focus management |
 | 7. Docs & Playground | Implemented | `apps/docs` (`@rds/docs`, port `5175`) and `apps/playground` (`@rds/playground`, port `5176`) |
-| 8. Build & Distribution | Planned | Full `dist` audit & consumer verification |
+| 8. Build & Distribution | Implemented | `scripts/verify-packages.mjs` (`pnpm verify:packages`) + `pnpm pack --dry-run` verified across all 4 packages |
 | 9. Versioning & Publishing | Planned | Changesets & SemVer release workflow |
 | 10. CI/CD | Planned | GitHub Actions workflows |
 
@@ -59,6 +59,7 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
+pnpm verify:packages
 pnpm --filter @rds/example-app dev  # http://localhost:5173
 pnpm --filter @rds/docs dev         # http://localhost:5175
 pnpm --filter @rds/playground dev   # http://localhost:5176
