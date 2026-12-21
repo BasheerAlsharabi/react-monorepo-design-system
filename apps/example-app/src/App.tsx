@@ -40,7 +40,8 @@ export function App() {
         </ul>
 
         <p>
-          Computed className: <code>{cn("status-card", { "status-card--highlighted": highlighted })}</code>
+          Computed className:{" "}
+          <code>{cn("status-card", { "status-card--highlighted": highlighted })}</code>
         </p>
 
         <button type="button" onClick={() => setHighlighted((prev) => !prev)}>

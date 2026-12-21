@@ -1,13 +1,7 @@
 export type ClassDictionary = Record<string, boolean | null | undefined>;
 
 export type ClassValue =
-  | string
-  | number
-  | boolean
-  | null
-  | undefined
-  | ClassDictionary
-  | ClassValue[];
+  string | number | boolean | null | undefined | ClassDictionary | ClassValue[];
 
 function collectClassNames(value: ClassValue, classes: string[]): void {
   if (!value) {

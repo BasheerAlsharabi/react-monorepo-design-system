@@ -31,7 +31,7 @@ Rules:
 |---|---|---|
 | 0. Repository & Environment | In progress (awaiting GitHub remote) | Git, `.gitignore`, `.npmrc`, `README.md`, ADRs |
 | 1. Monorepo Foundation | Implemented | `pnpm-workspace.yaml`, `turbo.json`, `@rds/tsconfig`, `@rds/utils`, `@rds/example-app` |
-| 2. Quality Tooling | Planned | ESLint, Prettier, Vitest, React Testing Library, initial CI |
+| 2. Quality Tooling | Implemented | ESLint 9, Prettier, Vitest, React Testing Library, `.github/workflows/ci.yml` |
 | 3. Design Tokens | Planned | `packages/tokens` |
 | 4. Theme System | Planned | `packages/theme` |
 | 5. UI Core | Planned | `packages/ui` |
@@ -51,8 +51,11 @@ Rules:
 
 ```powershell
 pnpm install
-pnpm build
+pnpm format:check
+pnpm lint
 pnpm typecheck
+pnpm test
+pnpm build
 pnpm --filter @rds/example-app dev
 ```
 
