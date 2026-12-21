@@ -23,6 +23,9 @@ body {
   max-width: 48rem;
   margin: 0 auto;
   padding: var(--rds-space-10) var(--rds-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rds-space-6);
 }
 
 .app-header {
@@ -31,11 +34,6 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--rds-space-4);
-}
-
-.app-header__subtitle {
-  margin: var(--rds-space-2) 0 0;
-  color: var(--rds-color-text-secondary);
 }
 
 .theme-controls {
@@ -47,47 +45,13 @@ body {
   background-color: var(--rds-color-surface-subtle);
 }
 
-.control-button {
-  appearance: none;
-  border: var(--rds-border-width-thin) solid var(--rds-color-border-default);
-  border-radius: var(--rds-radius-md);
-  padding: var(--rds-space-2) var(--rds-space-3);
-  background-color: var(--rds-color-surface-default);
-  color: var(--rds-color-text-primary);
-  font: inherit;
-  font-size: var(--rds-font-font-size-sm);
-  cursor: pointer;
-}
-
-.control-button:focus-visible {
-  outline: var(--rds-border-width-medium) solid var(--rds-color-action-focus-ring);
-  outline-offset: 2px;
-}
-
-.control-button--active {
-  border-color: var(--rds-color-action-primary);
-  background-color: var(--rds-color-action-primary);
-  color: var(--rds-color-action-primary-text);
-}
-
-.status-card {
-  margin-top: var(--rds-space-6);
-  padding: var(--rds-space-5);
-  border-radius: var(--rds-radius-xl);
-  border: var(--rds-border-width-thin) solid var(--rds-color-border-default);
-  background-color: var(--rds-color-surface-default);
-  box-shadow: var(--rds-shadow-sm);
-}
-
-.status-card--highlighted {
-  border-color: var(--rds-color-action-primary);
-}
-
 .package-list {
-  margin: var(--rds-space-3) 0 0;
-  padding-left: var(--rds-space-5);
+  margin: 0;
+  padding-inline-start: var(--rds-space-5);
 }
 
-.muted {
-  color: var(--rds-color-text-muted);
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
 }

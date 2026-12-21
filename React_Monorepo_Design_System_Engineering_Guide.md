@@ -918,8 +918,8 @@ Use apps/ for applications and packages/ for libraries.
 | 1. Monorepo Foundation | مكتملة | `pnpm-workspace.yaml`, `turbo.json`, `@rds/tsconfig`, `@rds/utils`, `@rds/example-app`; نجاح `pnpm install`, `pnpm build`, `pnpm typecheck` وفحص `dist` | `85dc6cc` |
 | 2. Quality Tooling | مكتملة | ESLint 9, Prettier, Vitest (`@rds/utils`: 8 tests, `@rds/example-app`: 2 tests), RTL, `.github/workflows/ci.yml` — نجاح `format:check`, `lint`, `typecheck`, `test`, `build` | `a7fe6ea` |
 | 3. Design Tokens | مكتملة | `@rds/tokens` (Primitive + Semantic + CSS variables + JSON + types + generator + 4 tests) و`ADR-0004` — نجاح `format:check`, `lint`, `typecheck`, `test`, `build` وفحص `dist` | `0822680` |
-| 4. Theme System | مكتملة | `@rds/theme` (Light/Dark/Custom, `themes.css`, runtime helpers, optional `@rds/theme/react`, 7 tests) واستهلاك حي في `@rds/example-app` — نجاح كل الفحوصات (22 اختباراً) | `feat/theme-system` |
-| 5. UI Core | لم تبدأ | Core components | — |
+| 4. Theme System | مكتملة | `@rds/theme` (Light/Dark/Custom, `themes.css` مع `:root[data-theme]`, runtime helpers, optional `@rds/theme/react`, 7 tests) واستهلاك حي في `@rds/example-app` | `be10e1d` |
+| 5. UI Core | مكتملة | `@rds/ui` (`Button`, `Text`, `Input`, `Card`, `styles.css`, Accessibility semantics, 12 tests) واستهلاك في `@rds/example-app` — نجاح كل الفحوصات (35 اختباراً) | `feat/ui-core` |
 | 6. Advanced Components | لم تبدأ | Interactive components | — |
 | 7. Docs & Playground | لم تبدأ | Docs and playground | — |
 | 8. Build & Distribution | لم تبدأ | dist وconsumer test | — |

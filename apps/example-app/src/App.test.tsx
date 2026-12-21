@@ -24,24 +24,42 @@ describe("App", () => {
     expect(screen.getByRole("heading", { name: "React Monorepo Design System" })).toBeVisible();
     expect(screen.getByText("@rds/tokens")).toBeVisible();
     expect(screen.getByText("@rds/theme")).toBeVisible();
+    expect(screen.getByText("@rds/ui")).toBeVisible();
     expect(screen.getByText("@rds/utils")).toBeVisible();
     expect(screen.getByText("@rds/tsconfig (internal)")).toBeVisible();
   });
 
-  it("toggles highlight class using cn from @rds/utils", async () => {
+  it("toggles highlight state on Card via Button from @rds/ui", async () => {
     const user = userEvent.setup();
     renderApp();
 
-    const section = screen.getByRole("region", { name: "Phase 4 — Theme System" });
+    const section = screen.getByRole("region", { name: "Phase 5 — UI Core" });
     const button = screen.getByRole("button", { name: "Toggle highlight (on)" });
 
-    expect(section).toHaveClass("status-card", "status-card--highlighted");
+    expect(section).toHaveClass("rds-card", "rds-card--highlighted");
 
     await user.click(button);
 
     expect(button).toHaveAccessibleName("Toggle highlight (off)");
-    expect(section).toHaveClass("status-card");
-    expect(section).not.toHaveClass("status-card--highlighted");
+    expect(section).toHaveClass("rds-card");
+    expect(section).not.toHaveClass("rds-card--highlighted");
+  });
+
+  it("shows validation error on Input and clears it with Button", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    const input = screen.getByLabelText("Your name");
+    const clearButton = screen.getByRole("button", { name: "Clear input" });
+    expect(clearButton).toBeDisabled();
+
+    await user.type(input, "A");
+    expect(screen.getByRole("alert")).toHaveTextContent("Enter at least 2 characters.");
+    expect(clearButton).toBeEnabled();
+
+    await user.click(clearButton);
+    expect(input).toHaveValue("");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("switches data-theme at runtime without reload", async () => {

@@ -1,0 +1,338 @@
+/* React Monorepo Design System — Core UI Component Styles
+ * Consumes semantic CSS variables from @rds/tokens and @rds/theme.
+ */
+
+/* ---------- Button ---------- */
+.rds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rds-space-2);
+  border: var(--rds-border-width-thin) solid transparent;
+  border-radius: var(--rds-radius-md);
+  font-family: var(--rds-font-font-family-sans);
+  font-weight: var(--rds-font-font-weight-medium);
+  line-height: var(--rds-font-line-height-tight);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--rds-motion-duration-fast) var(--rds-motion-easing-standard),
+    border-color var(--rds-motion-duration-fast) var(--rds-motion-easing-standard),
+    color var(--rds-motion-duration-fast) var(--rds-motion-easing-standard),
+    opacity var(--rds-motion-duration-fast) var(--rds-motion-easing-standard);
+}
+
+.rds-btn:focus-visible {
+  outline: var(--rds-border-width-medium) solid var(--rds-color-action-focus-ring);
+  outline-offset: 2px;
+}
+
+.rds-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rds-btn--sm {
+  padding: var(--rds-space-1) var(--rds-space-3);
+  font-size: var(--rds-font-font-size-xs);
+  min-height: 2rem;
+}
+
+.rds-btn--md {
+  padding: var(--rds-space-2) var(--rds-space-4);
+  font-size: var(--rds-font-font-size-sm);
+  min-height: 2.375rem;
+}
+
+.rds-btn--lg {
+  padding: var(--rds-space-3) var(--rds-space-5);
+  font-size: var(--rds-font-font-size-base);
+  min-height: 2.75rem;
+}
+
+.rds-btn--primary {
+  background-color: var(--rds-color-action-primary);
+  color: var(--rds-color-action-primary-text);
+  border-color: var(--rds-color-action-primary);
+}
+
+.rds-btn--primary:hover:not(:disabled) {
+  background-color: var(--rds-color-action-primary-hover);
+  border-color: var(--rds-color-action-primary-hover);
+}
+
+.rds-btn--secondary {
+  background-color: var(--rds-color-surface-default);
+  color: var(--rds-color-text-primary);
+  border-color: var(--rds-color-border-default);
+}
+
+.rds-btn--secondary:hover:not(:disabled) {
+  background-color: var(--rds-color-surface-subtle);
+  border-color: var(--rds-color-border-strong);
+}
+
+.rds-btn--ghost {
+  background-color: transparent;
+  color: var(--rds-color-text-primary);
+  border-color: transparent;
+}
+
+.rds-btn--ghost:hover:not(:disabled) {
+  background-color: var(--rds-color-surface-subtle);
+}
+
+.rds-btn--danger {
+  background-color: var(--rds-color-status-danger);
+  color: var(--rds-color-text-inverse);
+  border-color: var(--rds-color-status-danger);
+}
+
+.rds-btn--danger:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.rds-btn__spinner {
+  width: 0.95em;
+  height: 0.95em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--rds-radius-full);
+  animation: rds-spin 0.75s linear infinite;
+}
+
+@keyframes rds-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Text ---------- */
+.rds-text {
+  margin: 0;
+  font-family: var(--rds-font-font-family-sans);
+  line-height: var(--rds-font-line-height-normal);
+}
+
+.rds-text--size-xs {
+  font-size: var(--rds-font-font-size-xs);
+}
+.rds-text--size-sm {
+  font-size: var(--rds-font-font-size-sm);
+}
+.rds-text--size-base {
+  font-size: var(--rds-font-font-size-base);
+}
+.rds-text--size-lg {
+  font-size: var(--rds-font-font-size-lg);
+}
+.rds-text--size-xl {
+  font-size: var(--rds-font-font-size-xl);
+}
+.rds-text--size-2xl {
+  font-size: var(--rds-font-font-size-2xl);
+  line-height: var(--rds-font-line-height-tight);
+}
+.rds-text--size-3xl {
+  font-size: var(--rds-font-font-size-3xl);
+  line-height: var(--rds-font-line-height-tight);
+}
+
+.rds-text--weight-regular {
+  font-weight: var(--rds-font-font-weight-regular);
+}
+.rds-text--weight-medium {
+  font-weight: var(--rds-font-font-weight-medium);
+}
+.rds-text--weight-semibold {
+  font-weight: var(--rds-font-font-weight-semibold);
+}
+.rds-text--weight-bold {
+  font-weight: var(--rds-font-font-weight-bold);
+}
+
+.rds-text--tone-primary {
+  color: var(--rds-color-text-primary);
+}
+.rds-text--tone-secondary {
+  color: var(--rds-color-text-secondary);
+}
+.rds-text--tone-muted {
+  color: var(--rds-color-text-muted);
+}
+.rds-text--tone-success {
+  color: var(--rds-color-status-success);
+}
+.rds-text--tone-warning {
+  color: var(--rds-color-status-warning);
+}
+.rds-text--tone-danger {
+  color: var(--rds-color-status-danger);
+}
+.rds-text--tone-info {
+  color: var(--rds-color-status-info);
+}
+
+.rds-text--align-start {
+  text-align: start;
+}
+.rds-text--align-center {
+  text-align: center;
+}
+.rds-text--align-end {
+  text-align: end;
+}
+
+/* ---------- Input ---------- */
+.rds-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rds-space-1);
+}
+
+.rds-field__label {
+  color: var(--rds-color-text-primary);
+  font-family: var(--rds-font-font-family-sans);
+  font-size: var(--rds-font-font-size-sm);
+  font-weight: var(--rds-font-font-weight-medium);
+}
+
+.rds-input {
+  width: 100%;
+  border: var(--rds-border-width-thin) solid var(--rds-color-border-default);
+  border-radius: var(--rds-radius-md);
+  background-color: var(--rds-color-surface-default);
+  color: var(--rds-color-text-primary);
+  font-family: var(--rds-font-font-family-sans);
+  line-height: var(--rds-font-line-height-normal);
+  transition:
+    border-color var(--rds-motion-duration-fast) var(--rds-motion-easing-standard),
+    box-shadow var(--rds-motion-duration-fast) var(--rds-motion-easing-standard);
+}
+
+.rds-input::placeholder {
+  color: var(--rds-color-text-muted);
+}
+
+.rds-input:focus-visible {
+  outline: var(--rds-border-width-medium) solid var(--rds-color-action-focus-ring);
+  outline-offset: 1px;
+  border-color: var(--rds-color-action-primary);
+}
+
+.rds-input:disabled {
+  opacity: 0.6;
+  background-color: var(--rds-color-surface-subtle);
+  cursor: not-allowed;
+}
+
+.rds-input--sm {
+  padding: var(--rds-space-1) var(--rds-space-2);
+  font-size: var(--rds-font-font-size-xs);
+}
+
+.rds-input--md {
+  padding: var(--rds-space-2) var(--rds-space-3);
+  font-size: var(--rds-font-font-size-sm);
+}
+
+.rds-input--lg {
+  padding: var(--rds-space-3) var(--rds-space-4);
+  font-size: var(--rds-font-font-size-base);
+}
+
+.rds-input--error {
+  border-color: var(--rds-color-status-danger);
+}
+
+.rds-input--error:focus-visible {
+  outline-color: var(--rds-color-status-danger);
+  border-color: var(--rds-color-status-danger);
+}
+
+.rds-field__hint {
+  margin: 0;
+  color: var(--rds-color-text-muted);
+  font-size: var(--rds-font-font-size-xs);
+}
+
+.rds-field__error {
+  margin: 0;
+  color: var(--rds-color-status-danger);
+  font-size: var(--rds-font-font-size-xs);
+  font-weight: var(--rds-font-font-weight-medium);
+}
+
+/* ---------- Card ---------- */
+.rds-card {
+  display: flex;
+  flex-direction: column;
+  border: var(--rds-border-width-thin) solid var(--rds-color-border-default);
+  border-radius: var(--rds-radius-xl);
+  color: var(--rds-color-text-primary);
+}
+
+.rds-card--default {
+  background-color: var(--rds-color-surface-default);
+  box-shadow: var(--rds-shadow-sm);
+}
+
+.rds-card--subtle {
+  background-color: var(--rds-color-surface-subtle);
+  border-color: var(--rds-color-border-subtle);
+}
+
+.rds-card--elevated {
+  background-color: var(--rds-color-surface-elevated);
+  box-shadow: var(--rds-shadow-md);
+}
+
+.rds-card--highlighted {
+  border-color: var(--rds-color-action-primary);
+}
+
+.rds-card--padding-none {
+  padding: var(--rds-space-0);
+}
+.rds-card--padding-sm {
+  padding: var(--rds-space-3);
+}
+.rds-card--padding-md {
+  padding: var(--rds-space-5);
+}
+.rds-card--padding-lg {
+  padding: var(--rds-space-6);
+}
+
+.rds-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rds-space-1);
+}
+
+.rds-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rds-space-3);
+}
+
+.rds-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rds-space-3);
+  padding-top: var(--rds-space-3);
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rds-btn,
+  .rds-input {
+    transition: none;
+  }
+
+  .rds-btn__spinner {
+    animation-duration: 1.5s;
+  }
+}

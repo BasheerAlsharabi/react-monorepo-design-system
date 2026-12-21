@@ -1,5 +1,6 @@
 import "@rds/tokens/tokens.css";
 import "@rds/theme/themes.css";
+import "@rds/ui/styles.css";
 import { ThemeProvider } from "@rds/theme/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
